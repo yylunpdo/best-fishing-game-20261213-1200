@@ -1,0 +1,22 @@
+/* Golden Hour Reel shell: the whole game is drawn on one 1280x720 canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #07182b; min-height: 100%; }
+body {
+  display: grid; place-items: center; min-height: 100vh; overflow: hidden;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, #1d4e6e 0%, rgba(29,78,110,0) 62%),
+    linear-gradient(180deg, #0a2742 0%, #07182b 55%, #04101f 100%);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+#stage { position: relative; line-height: 0; }
+canvas#game {
+  width: min(100vw, calc(100vh * 16 / 9)); height: auto; display: block;
+  border-radius: 10px; box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,214,150,.18);
+  background: #0b3552; cursor: pointer; touch-action: none; user-select: none;
+}
+#fallback {
+  position: absolute; inset: auto 24px 18px 24px; margin: 0; line-height: 1.45;
+  color: #ffe9c4; font-size: 15px; text-align: center; pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0,0,0,.8); opacity: 0;
+}
+canvas#game:not([data-ready="1"]) + #fallback { opacity: 1; }
